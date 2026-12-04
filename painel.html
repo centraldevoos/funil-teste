@@ -213,6 +213,8 @@
   // O que cada versão de cada teste significa (igual ao config.js do site).
   const ROTULOS = {
     "abertura-v1": { A: "2 bolhas (as de sempre)", B: "3 bolhas curtas" },
+    "orderbump-v2": { A: "sem order bump", B: "com order bump R$ 197" },
+    "orderbump-v3": { A: "sem order bump", B: "com order bump R$ 147 (63% OFF)" },
     "orderbump-v1": { A: "sem order bump", B: "com order bump" },
   };
   const rotulo = (v) => { const r = (ROTULOS[$("experimento").value] || {})[v]; return "Versão " + esc(v) + (r ? " · " + esc(r) : ""); };

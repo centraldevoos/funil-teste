@@ -1292,11 +1292,14 @@
     // Só no modo teste: ?teste=1&ir=presente pula direto pro presente de Black Friday.
     if (teste && params.get("ir") === "presente") { dados.nome = "Teste"; await presenteBlackFriday(); return; }
 
-    // Abertura: boas-vindas, o diagnóstico e a promessa do fim (texto do dono, 17/10/2026).
+    // Abertura: 3 bolhas curtas (a versão B do teste "abertura-v1", que virou o padrão em 04/12/2026).
+    // A antiga, de 2 bolhas (texto do dono de 17/10/2026), era: "✈️ Oii, que bom que você veio! Eu preparei um
+    // *diagnóstico rápido* pra você…" + "E no final ainda te mostro como *pagar a metade do preço*… Bora??".
     const aberturaVersao = EXP && EXP.variantes && EXP.variantes[variante] && EXP.variantes[variante].abertura;
     const abertura = Array.isArray(aberturaVersao) && aberturaVersao.length ? aberturaVersao : [
-      txt("abertura1", "✈️ Oii, que bom que você veio! Eu preparei um *diagnóstico rápido* pra você: em *menos de 2 minutos*, você descobre *o quanto* pode economizar na sua *próxima viagem*!"),
-      txt("abertura2", "E no final ainda te mostro como *pagar a metade do preço* nas passagens com a nossa Comunidade VIP. Bora??"),
+      "Oii! ✈️",
+      "Preparei um *diagnóstico rápido* pra você 👇",
+      "Em *2 minutinhos* você descobre *quanto pode economizar* na sua próxima viagem. Bora??",
     ];
     ajuste = -1000;
     for (let i = 0; i < abertura.length; i++) await ele(String(abertura[i]), i === 0 ? 1100 : undefined);

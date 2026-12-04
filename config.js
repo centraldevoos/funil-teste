@@ -3,7 +3,7 @@ window.CONFIG = {
   // Foto do Henrique (fica em site/midia/).
   AVATAR_URL: "midia/henrique-avatar.jpg",
 
-  // Link do checkout do VIP na Hub.la (o padrão: cupom aplicado, sem order bump). O teste "orderbump-v2" abaixo troca o link por versão.
+  // Link do checkout do VIP na Hub.la (o padrão: cupom aplicado, sem order bump). O teste "orderbump-v3" abaixo troca o link por versão.
   // Vazio = botão mostra um aviso.
   // Desde 19/11/2026 o cupom é o BLACKVIP (87,0177% = R$ 3.058 por R$ 397), que vale só nas duas ofertas do teste
   // (WKYYwK sem bump e ahMvLr com bump). O BLACK antigo não pode ganhar oferta nova na Hub.la.
@@ -57,33 +57,22 @@ window.CONFIG = {
   // perguntaDestino ({nome} vira o nome da pessoa), bonusTitulo, botaoOferta e linkCheckout.
   // Pra ver uma versão: ?v=B força o primeiro teste; ?v_NOME=B força um teste pelo nome (ex.: ?v_orderbump-v1=B).
   EXPERIMENTOS: [
-    // Desde 20/10/2026: mensagens iniciais. A = as de sempre (2 bolhas); B = 3 bolhas curtas.
-    {
-      nome: "abertura-v1",
-      pesos: { A: 50, B: 50 },
-      variantes: {
-        A: {},
-        B: {
-          abertura: [
-            "Oii! ✈️",
-            "Preparei um *diagnóstico rápido* pra você 👇",
-            "Em *2 minutinhos* você descobre *quanto pode economizar* na sua próxima viagem. Bora??",
-          ],
-        },
-      },
-    },
-    // Desde 19/11/2026 (pedido do dono): os dois lados com o cupom aplicado; o que muda é o order bump.
-    // A = sem order bump (WKYYwK2YG3UFQOIYs8OY); B = com order bump "+1 pessoa por metade do valor", R$ 197
-    // (oferta ahMvLr5zHw6qkukPyTvK; o bump é a oferta O0q2pK2RPmIZSW1oaGU9 do produto "Adicione mais uma pessoa").
+    // Desde 04/12/2026 (pedido do dono): o bump do lado B caiu de R$ 197 para R$ 147 ("63% OFF", de R$ 397).
+    // A = sem order bump (WKYYwK2YG3UFQOIYs8OY); B = com order bump "+1 Pessoa na Comunidade VIP — 63% OFF", R$ 147
+    // (oferta ahMvLr5zHw6qkukPyTvK; o bump é a oferta NtVa3LLYvBcUHuwbamYj do produto "Adicione mais uma pessoa").
+    // Os links são os mesmos do orderbump-v2; o nome novo separa as visitas do preço novo.
     // O painel separa as vendas pelo link de cada versão; o bump é a compra do +1 pelo mesmo e-mail.
     {
-      nome: "orderbump-v2",
+      nome: "orderbump-v3",
       pesos: { A: 50, B: 50 },
       variantes: {
         A: { linkCheckout: "https://pay.hub.la/WKYYwK2YG3UFQOIYs8OY?coupon=BLACKVIP", cupomAplicado: "sim" },
         B: { linkCheckout: "https://pay.hub.la/ahMvLr5zHw6qkukPyTvK?coupon=BLACKVIP", cupomAplicado: "sim" },
       },
     },
+    // Encerrado em 04/12/2026: "orderbump-v2" (mesmos links, bump a R$ 197 pela oferta O0q2pK2RPmIZSW1oaGU9).
+    // Resultado: 0 bumps em 21 vendas do lado B (19/11 a 04/12). O preço do bump caiu para R$ 147 no orderbump-v3.
+    // Encerrado em 04/12/2026: "abertura-v1" (A = 2 bolhas; B = 3 bolhas curtas). Empate; ficou a de 3 bolhas, que virou o padrão no app.js.
     // Encerrado em 19/11/2026: "cupom-v1" (A = o3IjM8S2Shbp3YJI3Owv sem cupom; B = WKYYwK2YG3UFQOIYs8OY?coupon=BLACK).
     // Resultado: B, com o cupom aplicado, fez 12 vendas ÷ 60 cliques no checkout contra 6 ÷ 57 (R$ 1,62 contra R$ 0,78 por visita).
     // Pausado em 05/11/2026: "orderbump-v1" (A = Muxrk9khr04JS10t58pm sem order bump; B = qslAT0ELAIjaV6sdgy84 com order bump).
